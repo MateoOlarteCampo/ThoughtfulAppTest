@@ -1,25 +1,35 @@
 import styled from 'styled-components/native';
+import Touchable from '../Touchable/Touchable';
 
-export const StyledSearchContainer = styled.View`
-  background-color: red;
-  width: 327px;
-  height: 48px;
-  background-color: #FFFFFF;
-  border: 1px solid #E0E0E0;
-  border-radius: 50px;
-  display: flex;
+export const StyledSearchContainer = styled.View<{ $focused: boolean }>`
+  min-height: 56px;
   flex-direction: row;
   align-items: center;
-  padding: 0 15px 0 21px;
+  gap: 8px;
+  padding: 0 6px 0 18px;
+  border-radius: 28px;
+  border-width: 2px;
+  border-color: ${({ $focused, theme }) =>
+    $focused ? theme.colors.action : theme.colors.control};
+  background-color: ${({ theme }) => theme.colors.surface};
 `;
 
+/* El foco se marca en el contenedor, que es el campo que se ve. */
 export const StyledSearchInput = styled.TextInput`
-  width: 85%;
-  padding: 0 5px 0 5px;
-  font-family: 'Inter-Regular';
-  font-style: normal;
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 24px;
-  margin-bottom: 4px;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 4px;
+  font-family: ${({ theme }) => theme.fonts.regular};
+  font-size: 17px;
+  color: ${({ theme }) => theme.colors.text};
+  outline-width: 0;
+`;
+
+export const StyledClear = styled(Touchable)`
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
 `;

@@ -1,18 +1,15 @@
-import styled from 'styled-components';
+import styled from 'styled-components/native';
 
 export const StyledContainer = styled.View`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  align-self: center;
-  border-radius: 16px;
-  border: solid 2px #ED470F;
-  width: 200px;
-  padding: 20px;
-  margin-top: 100px;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 20px;
+  background-color: ${({ theme }) => theme.colors.surface};
 `;
 
-export const StyledText = styled.Text`
-  margin-top: 30px;
-  text-align: center;
+export const StyledActions = styled.View`
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
 `;

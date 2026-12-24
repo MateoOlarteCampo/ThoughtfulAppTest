@@ -1,6 +1,7 @@
+import type { IconName } from '../../../assets/icons/icons_list';
+
 export interface IIconProps {
   iconName: IconName;
-  onClick?: () => void;
+  color: string;
+  size?: number;
 }
-
-type IconName = 'search' | 'arrowLeft' | 'close';

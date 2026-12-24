@@ -1,24 +1,30 @@
 import styled from 'styled-components/native';
+import Touchable from '../Touchable/Touchable';
 
-interface ISearchItemContainer {
-  selected: boolean;
-}
-
-export const StyledSearchItemContainer = styled.TouchableOpacity<ISearchItemContainer>`
-  display: flex;
+export const StyledSearchItemContainer = styled(Touchable)`
   flex-direction: row;
   align-items: center;
-  justify-content: space-between; 
-  border: solid ${(props) => props.selected ? '2px #ED470F' : '1px #E0E0E0'};
+  gap: 12px;
+  padding: 14px 16px;
   border-radius: 16px;
-  padding: 12px 24px 12px 16px;
-  margin: 8px 0;
-  background-color: #FFFFFF;
+  background-color: ${({ theme }) => theme.colors.surface};
 `;
 
-export const StyledTitle = styled.Text`
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 24px;
-  color: #333333;
+export const StyledTexts = styled.View`
+  flex: 1;
+  gap: 2px;
+`;
+
+export const StyledSaved = styled.View`
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+`;
+
+export const StyledSavedText = styled.Text`
+  font-family: ${({ theme }) => theme.fonts.semibold};
+  font-size: 14px;
+  line-height: 20px;
+  color: ${({ theme }) => theme.colors.ok};
 `;
